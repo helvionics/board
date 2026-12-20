@@ -1,0 +1,44 @@
+# Helvionics Board Packages (`github.com/helvionics/board`)
+
+Out-of-tree TinyGo board definitions built on [github.com/helvionics/soc](https://github.com/helvionics/soc). Every board exposes a standardized `package board` API (imported virtually as `import "board"` via TinyGo's `boardpackage` loader).
+
+## Supported Boards
+
+### RP2 (RP2040 / RP2350)
+- `adafruit/feather-rp2040`
+- `pimoroni/pico-plus2` (RP2350B + PSRAM)
+- `pimoroni/tiny-2350` (RP2350A)
+- `raspberrypi/pico` (RP2040)
+- `raspberrypi/pico2` (RP2350A)
+- `seeed/xiao-rp2040`
+- `seeed/xiao-rp2350`
+
+### ESP32
+- `adafruit/feather-esp32s3-tft`
+- `espressif/esp32-generic`
+- `espressif/esp32c3-generic`
+- `espressif/esp32c5-devkitc-1`
+- `espressif/esp32c6-generic`
+- `espressif/esp32h2-devkitm-1`
+- `espressif/esp32p4-nano`
+- `espressif/esp32s3-generic`
+- `espressif/esp32s3-n16r8-devkit` (ESP32-S3 + 8 MB Octal PSRAM)
+- `seeed/xiao-esp32c3`
+- `seeed/xiao-esp32c6`
+- `seeed/xiao-esp32s3`
+
+## Standard `board` API
+
+Each board package exports:
+- Identification & LED: `Name`, `InitLED()`, `SetLED(bool)`, `ToggleLED()`
+- Console & Input: `Serial() Console` (honors `-serial={usb,uart,none}`), `Button() hal.InputPin`
+- Storage & Memory: `Flash() hal.BlockDevice`, `FlashDataStart() uintptr`, `FlashDataEnd() uintptr`, `PSRAM() []byte`
+- System & Peripherals: `GetRNG() (uint32, error)`, `ResetReason() hal.ResetCause`, `ResetReasonRaw() uint32`, `CPUReset()`, `Watchdog() hal.Watchdog`, `DeepSleep() hal.DeepSleep`, `InitUSB()`, `DefaultI2C() (hal.I2C, error)`
+
+## Usage
+
+Select any board with `-target=pkg:github.com/helvionics/board/<vendor>/<board>`:
+
+```bash
+tinygo build -o firmware.uf2 -target=pkg:github.com/helvionics/board/pimoroni/tiny-2350 ./blinky
+```
