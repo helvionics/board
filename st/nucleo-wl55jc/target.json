@@ -1,5 +1,5 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/stm32/stm32wl5x_cm4"],
+    "inherits": ["pkg:github.com/helvionics/soc/target/st/stm32wl5x_cm4"],
     "openocd-interface": "stlink",
     "boardpackage": "github.com/helvionics/board/st/nucleo-wl55jc"
 }

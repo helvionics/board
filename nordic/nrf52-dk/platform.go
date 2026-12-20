@@ -3,7 +3,7 @@ package board
 import (
 	_ "unsafe"
 
-	"github.com/helvionics/soc/nrf52"
+	"github.com/helvionics/soc/mcu/nordic/nrf52"
 )
 
 // Name is the canonical board identifier.
@@ -34,13 +34,13 @@ func Serial() Console {
 	return nrf52.DefaultSerial()
 }
 
-//go:linkname boardInit0 github.com/helvionics/soc/nrf52.boardInit0
+//go:linkname boardInit0 github.com/helvionics/soc/mcu/nordic/nrf52.boardInit0
 //go:noheap
 func boardInit0() {
 	nrf52.SetHasLowFrequencyCrystal(true)
 }
 
-//go:linkname boardInit1 github.com/helvionics/soc/nrf52.boardInit1
+//go:linkname boardInit1 github.com/helvionics/soc/mcu/nordic/nrf52.boardInit1
 func boardInit1() {
 	nrf52.InitConsole(UART_TX_PIN, UART_RX_PIN)
 }

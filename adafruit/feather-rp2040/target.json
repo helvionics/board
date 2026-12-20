@@ -1,5 +1,5 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/rp2/rp2040"],
+    "inherits": ["pkg:github.com/helvionics/soc/target/raspberrypi/rp2040"],
     "build-tags": ["soc.defaultplatform"],
     "serial-port": ["239a:80f1"],
     "default-stack-size": 8192,

@@ -1,5 +1,5 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/rp2/rp2350"],
+    "inherits": ["pkg:github.com/helvionics/soc/target/raspberrypi/rp2350"],
     "build-tags": ["soc.defaultplatform", "soc.rp2350b", "soc.psram"],
     "serial-port": ["2e8a:000F"],
     "default-stack-size": 8192,

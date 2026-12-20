@@ -3,7 +3,7 @@ package board
 import (
 	_ "unsafe"
 
-	"github.com/helvionics/soc/stm32"
+	"github.com/helvionics/soc/mcu/st/stm32"
 )
 
 // Name is the canonical board identifier.
@@ -34,12 +34,12 @@ func Serial() Console {
 	return stm32.DefaultSerial()
 }
 
-//go:linkname boardInit0 github.com/helvionics/soc/stm32.boardInit0
+//go:linkname boardInit0 github.com/helvionics/soc/mcu/st/stm32.boardInit0
 //go:noheap
 func boardInit0() {
 }
 
-//go:linkname boardInit1 github.com/helvionics/soc/stm32.boardInit1
+//go:linkname boardInit1 github.com/helvionics/soc/mcu/st/stm32.boardInit1
 func boardInit1() {
 	stm32.InitConsole(stm32.UART0, UART_TX_PIN, UART_RX_PIN)
 }

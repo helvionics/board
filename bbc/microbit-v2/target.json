@@ -1,5 +1,5 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/nrf52/nrf52833"],
+    "inherits": ["pkg:github.com/helvionics/soc/target/nordic/nrf52833"],
     "flash-method": "msd",
     "msd-volume-name": ["MICROBIT"],
     "msd-firmware-name": "firmware.hex",

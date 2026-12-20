@@ -1,5 +1,5 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/stm32/stm32f103"],
+    "inherits": ["pkg:github.com/helvionics/soc/target/st/stm32f103"],
     "openocd-interface": "stlink-v2",
     "boardpackage": "github.com/helvionics/board/st/bluepill"
 }

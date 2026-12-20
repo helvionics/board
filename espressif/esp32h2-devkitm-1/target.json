@@ -1,4 +1,4 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/esp32/esp32h2"],
+    "inherits": ["pkg:github.com/helvionics/soc/target/espressif/esp32h2"],
     "boardpackage": "github.com/helvionics/board/espressif/esp32h2-devkitm-1"
 }

@@ -2,8 +2,9 @@ package board
 
 import (
 	"github.com/helvionics/soc/hal"
-	"github.com/helvionics/soc/rp2"
-	"github.com/helvionics/soc/rp2/deepsleep"
+	"github.com/helvionics/soc/mcu/raspberrypi/rp2"
+	"github.com/helvionics/soc/mcu/raspberrypi/rp2/deepsleep"
+	"github.com/helvionics/soc/mcu/raspberrypi/rp2/watchdog"
 )
 
 func Flash() hal.BlockDevice      { return rp2.Flash }
@@ -13,7 +14,7 @@ func GetRNG() (uint32, error)     { return rp2.GetRNG() }
 func ResetReason() hal.ResetCause { return rp2.ResetReason() }
 func ResetReasonRaw() uint32      { return rp2.ResetReasonRaw() }
 func CPUReset()                   { rp2.CPUReset() }
-func Watchdog() hal.Watchdog      { return rp2.HALWatchdog() }
+func Watchdog() hal.Watchdog      { return watchdog.HAL() }
 func DeepSleep() hal.DeepSleep    { return deepsleep.HAL(rp2.GPIO15) }
 func PSRAM() []byte               { return rp2.PSRAM() }
 func InitUSB()                    { rp2.InitUSB() }

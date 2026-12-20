@@ -1,5 +1,5 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/esp32/esp32s3"],
+    "inherits": ["pkg:github.com/helvionics/soc/target/espressif/esp32s3"],
     "build-tags": ["soc.psram"],
     "ldflags": ["--defsym=__psram_size=8M"],
     "boardpackage": "github.com/helvionics/board/espressif/esp32s3-n16r8-devkit"

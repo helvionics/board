@@ -3,7 +3,7 @@ package board
 import (
 	_ "unsafe"
 
-	"github.com/helvionics/soc/rp2"
+	"github.com/helvionics/soc/mcu/raspberrypi/rp2"
 )
 
 // Name is the canonical board identifier.
@@ -73,11 +73,11 @@ func Serial() Console {
 	return rp2.DefaultSerial()
 }
 
-//go:linkname boardInit0 github.com/helvionics/soc/rp2.boardInit0
+//go:linkname boardInit0 github.com/helvionics/soc/mcu/raspberrypi/rp2.boardInit0
 //go:noheap
 func boardInit0() {}
 
-//go:linkname boardInit1 github.com/helvionics/soc/rp2.boardInit1
+//go:linkname boardInit1 github.com/helvionics/soc/mcu/raspberrypi/rp2.boardInit1
 func boardInit1() {
 	rp2.InitConsole(UART0_TX_PIN, UART0_RX_PIN)
 }
