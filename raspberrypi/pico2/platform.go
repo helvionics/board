@@ -1,0 +1,104 @@
+package board
+
+import (
+	"runtime/volatile"
+	_ "unsafe"
+
+	"github.com/helvionics/soc/rp2"
+)
+
+const (
+	GP0  = rp2.GPIO0
+	GP1  = rp2.GPIO1
+	GP2  = rp2.GPIO2
+	GP3  = rp2.GPIO3
+	GP4  = rp2.GPIO4
+	GP5  = rp2.GPIO5
+	GP6  = rp2.GPIO6
+	GP7  = rp2.GPIO7
+	GP8  = rp2.GPIO8
+	GP9  = rp2.GPIO9
+	GP10 = rp2.GPIO10
+	GP11 = rp2.GPIO11
+	GP12 = rp2.GPIO12
+	GP13 = rp2.GPIO13
+	GP14 = rp2.GPIO14
+	GP15 = rp2.GPIO15
+	GP16 = rp2.GPIO16
+	GP17 = rp2.GPIO17
+	GP18 = rp2.GPIO18
+	GP19 = rp2.GPIO19
+	GP20 = rp2.GPIO20
+	GP21 = rp2.GPIO21
+	GP22 = rp2.GPIO22
+	GP26 = rp2.GPIO26
+	GP27 = rp2.GPIO27
+	GP28 = rp2.GPIO28
+
+	LED = rp2.GPIO25
+
+	I2C0_SDA_PIN = GP4
+	I2C0_SCL_PIN = GP5
+	I2C1_SDA_PIN = GP2
+	I2C1_SCL_PIN = GP3
+
+	SPI0_SCK_PIN = rp2.GPIO18
+	SPI0_SDO_PIN = rp2.GPIO19
+	SPI0_SDI_PIN = rp2.GPIO16
+	SPI1_SCK_PIN = rp2.GPIO10
+	SPI1_SDO_PIN = rp2.GPIO11
+	SPI1_SDI_PIN = rp2.GPIO12
+
+	UART0_TX_PIN = rp2.GPIO0
+	UART0_RX_PIN = rp2.GPIO1
+	UART1_TX_PIN = rp2.GPIO8
+	UART1_RX_PIN = rp2.GPIO9
+)
+
+func InitLED() {
+	LED.Configure(rp2.PinConfig{Mode: rp2.PinOutput})
+	LED.Low()
+}
+
+func SetLED(on bool) { LED.Set(on) }
+func ToggleLED()     { LED.Set(!LED.Get()) }
+
+var consoleReady volatile.Register32
+
+//go:linkname boardInit0 github.com/helvionics/soc/rp2.boardInit0
+//go:noheap
+func boardInit0() {}
+
+//go:linkname boardInit1 github.com/helvionics/soc/rp2.boardInit1
+func boardInit1() {
+	rp2.UART0.Configure(rp2.UARTConfig{TX: UART0_TX_PIN, RX: UART0_RX_PIN})
+	consoleReady.Set(1)
+}
+
+//go:linkname putchar runtime.putchar
+func putchar(c byte) {
+	if consoleReady.Get() == 0 {
+		return
+	}
+	_ = rp2.UART0.WriteByte(c)
+}
+
+//go:linkname getchar runtime.getchar
+func getchar() byte {
+	for {
+		if consoleReady.Get() != 0 {
+			if b, err := rp2.UART0.ReadByte(); err == nil {
+				return b
+			}
+		}
+		consoleYield()
+	}
+}
+
+//go:linkname buffered runtime.buffered
+func buffered() int {
+	if consoleReady.Get() == 0 {
+		return 0
+	}
+	return rp2.UART0.Buffered()
+}

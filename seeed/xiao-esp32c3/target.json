@@ -1,0 +1,4 @@
+{
+    "inherits": ["pkg:github.com/helvionics/soc/esp32/esp32c3"],
+    "boardpackage": "github.com/helvionics/board/seeed/xiao-esp32c3"
+}
