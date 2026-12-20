@@ -1,11 +1,13 @@
 package board
 
 import (
-	"runtime/volatile"
 	_ "unsafe"
 
 	"github.com/helvionics/soc/esp32"
 )
+
+// Name is the canonical board identifier.
+const Name = "espressif/esp32c3-generic"
 
 const LED = esp32.GPIO8
 
@@ -25,7 +27,13 @@ func ToggleLED() {
 	LED.Set(!LED.Get())
 }
 
-var consoleReady volatile.Register32
+// Console is the active serial console interface selected by -serial={usb,uart,none}.
+type Console = esp32.Console
+
+// Serial returns the active board console.
+func Serial() Console {
+	return esp32.Serial
+}
 
 //go:linkname boardInit0 github.com/helvionics/soc/esp32.boardInit0
 //go:noheap
@@ -33,37 +41,5 @@ func boardInit0() {}
 
 //go:linkname boardInit1 github.com/helvionics/soc/esp32.boardInit1
 func boardInit1() {
-	esp32.UART0.Configure(esp32.UARTConfig{
-		TX: esp32.GPIO21,
-		RX: esp32.GPIO20,
-	})
-	consoleReady.Set(1)
-}
-
-//go:linkname putchar runtime.putchar
-func putchar(c byte) {
-	if consoleReady.Get() == 0 {
-		return
-	}
-	_ = esp32.UART0.WriteByte(c)
-}
-
-//go:linkname getchar runtime.getchar
-func getchar() byte {
-	for {
-		if consoleReady.Get() != 0 {
-			if b, err := esp32.UART0.ReadByte(); err == nil {
-				return b
-			}
-		}
-		consoleYield()
-	}
-}
-
-//go:linkname buffered runtime.buffered
-func buffered() int {
-	if consoleReady.Get() == 0 {
-		return 0
-	}
-	return esp32.UART0.Buffered()
+	esp32.InitConsole(esp32.GPIO21, esp32.GPIO20)
 }

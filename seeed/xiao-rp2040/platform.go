@@ -1,11 +1,13 @@
 package board
 
 import (
-	"runtime/volatile"
 	_ "unsafe"
 
 	"github.com/helvionics/soc/rp2"
 )
+
+// Name is the canonical board identifier.
+const Name = "seeed/xiao-rp2040"
 
 const (
 	D0  = rp2.GPIO26
@@ -57,7 +59,13 @@ func InitLED() {
 func SetLED(on bool) { LED.Set(!on) }
 func ToggleLED()     { LED.Set(!LED.Get()) }
 
-var consoleReady volatile.Register32
+// Console is the active serial console interface selected by -serial={usb,uart,none}.
+type Console = rp2.Console
+
+// Serial returns the active board console.
+func Serial() Console {
+	return rp2.Serial
+}
 
 //go:linkname boardInit0 github.com/helvionics/soc/rp2.boardInit0
 //go:noheap
@@ -65,34 +73,5 @@ func boardInit0() {}
 
 //go:linkname boardInit1 github.com/helvionics/soc/rp2.boardInit1
 func boardInit1() {
-	rp2.UART0.Configure(rp2.UARTConfig{TX: UART0_TX_PIN, RX: UART0_RX_PIN})
-	consoleReady.Set(1)
-}
-
-//go:linkname putchar runtime.putchar
-func putchar(c byte) {
-	if consoleReady.Get() == 0 {
-		return
-	}
-	_ = rp2.UART0.WriteByte(c)
-}
-
-//go:linkname getchar runtime.getchar
-func getchar() byte {
-	for {
-		if consoleReady.Get() != 0 {
-			if b, err := rp2.UART0.ReadByte(); err == nil {
-				return b
-			}
-		}
-		consoleYield()
-	}
-}
-
-//go:linkname buffered runtime.buffered
-func buffered() int {
-	if consoleReady.Get() == 0 {
-		return 0
-	}
-	return rp2.UART0.Buffered()
+	rp2.InitConsole(UART0_TX_PIN, UART0_RX_PIN)
 }
