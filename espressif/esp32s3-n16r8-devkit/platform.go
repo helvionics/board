@@ -1,0 +1,79 @@
+package board
+
+import (
+	_ "unsafe"
+
+	"github.com/helvionics/soc/esp32"
+)
+
+// Name is the canonical board identifier.
+const Name = "espressif/esp32s3-n16r8-devkit"
+
+// Header pins. GPIO35-GPIO37 connect to the octal PSRAM in the N16R8 module.
+const (
+	IO0  = esp32.GPIO0
+	IO1  = esp32.GPIO1
+	IO2  = esp32.GPIO2
+	IO3  = esp32.GPIO3
+	IO4  = esp32.GPIO4
+	IO5  = esp32.GPIO5
+	IO6  = esp32.GPIO6
+	IO7  = esp32.GPIO7
+	IO8  = esp32.GPIO8
+	IO9  = esp32.GPIO9
+	IO10 = esp32.GPIO10
+	IO11 = esp32.GPIO11
+	IO12 = esp32.GPIO12
+	IO13 = esp32.GPIO13
+	IO14 = esp32.GPIO14
+	IO15 = esp32.GPIO15
+	IO16 = esp32.GPIO16
+	IO17 = esp32.GPIO17
+	IO18 = esp32.GPIO18
+	IO19 = esp32.GPIO19
+	IO20 = esp32.GPIO20
+	IO21 = esp32.GPIO21
+	IO38 = esp32.GPIO38
+	IO39 = esp32.GPIO39
+	IO40 = esp32.GPIO40
+	IO41 = esp32.GPIO41
+	IO42 = esp32.GPIO42
+	IO43 = esp32.GPIO43
+	IO44 = esp32.GPIO44
+	IO45 = esp32.GPIO45
+	IO46 = esp32.GPIO46
+	IO47 = esp32.GPIO47
+	IO48 = esp32.GPIO48
+
+	BUTTON = esp32.GPIO0
+	WS2812 = esp32.GPIO48
+	LED    = esp32.GPIO48
+
+	UART0_TX_PIN = esp32.GPIO43
+	UART0_RX_PIN = esp32.GPIO44
+)
+
+func InitLED() {
+	LED.Configure(esp32.PinConfig{Mode: esp32.PinOutput})
+	LED.Low()
+}
+
+func SetLED(on bool) { LED.Set(on) }
+func ToggleLED()     { LED.Set(!LED.Get()) }
+
+// Console is the active serial console interface selected by -serial={usb,uart,none}.
+type Console = esp32.Console
+
+// Serial returns the active board console.
+func Serial() Console {
+	return esp32.Serial
+}
+
+//go:linkname boardInit0 github.com/helvionics/soc/esp32.boardInit0
+//go:noheap
+func boardInit0() {}
+
+//go:linkname boardInit1 github.com/helvionics/soc/esp32.boardInit1
+func boardInit1() {
+	esp32.InitConsole(UART0_TX_PIN, UART0_RX_PIN)
+}
