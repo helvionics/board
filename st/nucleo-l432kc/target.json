@@ -1,0 +1,5 @@
+{
+    "inherits": ["pkg:github.com/helvionics/soc/stm32/stm32l4x2"],
+    "openocd-interface": "stlink-v2-1",
+    "boardpackage": "github.com/helvionics/board/st/nucleo-l432kc"
+}

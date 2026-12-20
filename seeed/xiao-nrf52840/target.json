@@ -1,0 +1,6 @@
+{
+    "inherits": ["pkg:github.com/helvionics/soc/nrf52/nrf52840"],
+    "serial-port": ["2886:8045"],
+    "msd-volume-name": ["XIAO-SENSE"],
+    "boardpackage": "github.com/helvionics/board/seeed/xiao-nrf52840"
+}

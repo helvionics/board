@@ -1,0 +1,45 @@
+package board
+
+import (
+	_ "unsafe"
+
+	"github.com/helvionics/soc/nrf52"
+)
+
+// Name is the canonical board identifier.
+const Name = "bbc/microbit-v2"
+
+const (
+	LED         = nrf52.P0_21
+	BUTTON      = nrf52.P0_14
+	UART_TX_PIN = nrf52.P0_06
+	UART_RX_PIN = nrf52.P1_08
+	SDA_PIN     = nrf52.P0_16
+	SCL_PIN     = nrf52.P0_08
+)
+
+func InitLED() {
+	LED.Configure(nrf52.PinConfig{Mode: nrf52.PinOutput})
+	LED.Low()
+}
+
+func SetLED(on bool) { LED.Set(on) }
+func ToggleLED()     { LED.Set(!LED.Get()) }
+
+// Console is the active serial console interface selected by -serial={usb,uart,none}.
+type Console = nrf52.Console
+
+// Serial returns the active board console.
+func Serial() Console {
+	return nrf52.DefaultSerial()
+}
+
+//go:linkname boardInit0 github.com/helvionics/soc/nrf52.boardInit0
+//go:noheap
+func boardInit0() {
+}
+
+//go:linkname boardInit1 github.com/helvionics/soc/nrf52.boardInit1
+func boardInit1() {
+	nrf52.InitConsole(UART_TX_PIN, UART_RX_PIN)
+}

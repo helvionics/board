@@ -1,0 +1,5 @@
+{
+    "inherits": ["pkg:github.com/helvionics/soc/stm32/stm32g0b1"],
+    "openocd-interface": "stlink",
+    "boardpackage": "github.com/helvionics/board/st/nucleo-g0b1re"
+}

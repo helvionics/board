@@ -27,6 +27,20 @@ Out-of-tree TinyGo board definitions built on [github.com/helvionics/soc](https:
 - `seeed/xiao-esp32c6`
 - `seeed/xiao-esp32s3`
 
+### nRF52
+- `adafruit/feather-nrf52840` (nRF52840)
+- `bbc/microbit-v2` (nRF52833)
+- `nordic/nrf52-dk` (nRF52832)
+- `seeed/xiao-nrf52840` (nRF52840)
+
+### STM32
+- `st/bluepill` (STM32F103)
+- `st/nucleo-g0b1re` (STM32G0B1)
+- `st/nucleo-h753zi` (STM32H753)
+- `st/nucleo-l432kc` (STM32L432)
+- `st/nucleo-wl55jc` (STM32WL55)
+- `st/stm32f4disco` (STM32F407)
+
 ## Standard `board` API
 
 Each board package exports:
