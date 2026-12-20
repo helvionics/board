@@ -24,7 +24,7 @@ type Console = esp32.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return esp32.Serial
+	return esp32.DefaultSerial()
 }
 
 //go:linkname boardInit0 github.com/helvionics/soc/esp32.boardInit0

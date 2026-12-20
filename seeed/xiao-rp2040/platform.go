@@ -64,7 +64,7 @@ type Console = rp2.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return rp2.Serial
+	return rp2.DefaultSerial()
 }
 
 //go:linkname boardInit0 github.com/helvionics/soc/rp2.boardInit0

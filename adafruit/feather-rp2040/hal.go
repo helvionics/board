@@ -7,12 +7,14 @@ import (
 )
 
 func Flash() hal.BlockDevice      { return rp2.Flash }
+func FlashDataStart() uintptr     { return rp2.FlashDataStart() }
+func FlashDataEnd() uintptr       { return rp2.FlashDataEnd() }
 func GetRNG() (uint32, error)     { return rp2.GetRNG() }
 func ResetReason() hal.ResetCause { return rp2.ResetReason() }
 func ResetReasonRaw() uint32      { return rp2.ResetReasonRaw() }
 func CPUReset()                   { rp2.CPUReset() }
 func Watchdog() hal.Watchdog      { return rp2.HALWatchdog() }
-func DeepSleep() hal.DeepSleep    { return deepsleep.HAL() }
+func DeepSleep() hal.DeepSleep    { return deepsleep.HAL(rp2.GPIO15) }
 func PSRAM() []byte               { return rp2.PSRAM() }
 func InitUSB()                    { rp2.InitUSB() }
 
@@ -21,4 +23,9 @@ func DefaultI2C() (hal.I2C, error) {
 		return nil, err
 	}
 	return rp2.I2C1, nil
+}
+
+func Button() hal.InputPin {
+	rp2.GPIO0.Configure(rp2.PinConfig{Mode: rp2.PinInputPullup})
+	return rp2.GPIO0
 }

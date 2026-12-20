@@ -1,7 +1,6 @@
 {
     "inherits": ["pkg:github.com/helvionics/soc/rp2/rp2350"],
     "build-tags": ["soc.defaultplatform"],
-    "serial-port": ["2e8a:000a"],
     "default-stack-size": 8192,
     "boardpackage": "github.com/helvionics/board/seeed/xiao-rp2350"
 }
