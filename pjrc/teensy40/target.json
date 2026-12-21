@@ -1,0 +1,4 @@
+{
+    "inherits": ["pkg:go.helvionics.tech/soc/target/nxp/mimxrt1062"],
+    "boardpackage": "go.helvionics.tech/board/pjrc/teensy40"
+}

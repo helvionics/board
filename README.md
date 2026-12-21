@@ -44,6 +44,20 @@ Out-of-tree TinyGo board definitions built on [go.helvionics.tech/soc](https://g
 ### AVR
 - `arduino/uno` (ATmega328P)
 
+### SAM (Microchip SAMD21 / SAMD51)
+- `adafruit/feather-m0` (ATSAMD21G18A)
+- `adafruit/feather-m4` (ATSAMD51J19A)
+
+### NXP (i.MX RT1062)
+- `pjrc/teensy40` (MIMXRT1062)
+- `pjrc/teensy41` (MIMXRT1062)
+
+### Broadcom BCM (Baremetal Raspberry Pi)
+- `raspberrypi/pi-1b` (BCM2835, PL011 UART)
+- `raspberrypi/pi-2b` (BCM2836, PL011 UART)
+- `raspberrypi/pi-3b` (BCM2837, mini UART + firmware GPIO expander)
+- `raspberrypi/pi-zero-w` (BCM2835, mini UART)
+
 ## Standard `board` API
 
 Each board package exports:
