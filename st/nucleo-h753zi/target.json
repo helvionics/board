@@ -1,5 +1,5 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/target/st/stm32h753"],
+    "inherits": ["pkg:go.helvionics.tech/soc/target/st/stm32h753"],
     "openocd-interface": "stlink",
-    "boardpackage": "github.com/helvionics/board/st/nucleo-h753zi"
+    "boardpackage": "go.helvionics.tech/board/st/nucleo-h753zi"
 }

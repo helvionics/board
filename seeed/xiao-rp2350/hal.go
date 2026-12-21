@@ -1,10 +1,10 @@
 package board
 
 import (
-	"github.com/helvionics/soc/hal"
-	"github.com/helvionics/soc/mcu/raspberrypi/rp2"
-	"github.com/helvionics/soc/mcu/raspberrypi/rp2/deepsleep"
-	"github.com/helvionics/soc/mcu/raspberrypi/rp2/watchdog"
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/mcu/raspberrypi/rp2"
+	"go.helvionics.tech/soc/mcu/raspberrypi/rp2/deepsleep"
+	"go.helvionics.tech/soc/mcu/raspberrypi/rp2/watchdog"
 )
 
 func Flash() hal.BlockDevice      { return rp2.Flash }

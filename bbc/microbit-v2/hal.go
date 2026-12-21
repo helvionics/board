@@ -1,10 +1,10 @@
 package board
 
 import (
-	"github.com/helvionics/soc/hal"
-	"github.com/helvionics/soc/mcu/nordic/nrf52"
-	"github.com/helvionics/soc/mcu/nordic/nrf52/deepsleep"
-	"github.com/helvionics/soc/mcu/nordic/nrf52/watchdog"
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/mcu/nordic/nrf52"
+	"go.helvionics.tech/soc/mcu/nordic/nrf52/deepsleep"
+	"go.helvionics.tech/soc/mcu/nordic/nrf52/watchdog"
 )
 
 func Flash() hal.BlockDevice      { return nrf52.Flash }

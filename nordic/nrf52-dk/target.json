@@ -1,6 +1,6 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/target/nordic/nrf52832"],
+    "inherits": ["pkg:go.helvionics.tech/soc/target/nordic/nrf52832"],
     "flash-method": "openocd",
     "openocd-interface": "jlink",
-    "boardpackage": "github.com/helvionics/board/nordic/nrf52-dk"
+    "boardpackage": "go.helvionics.tech/board/nordic/nrf52-dk"
 }

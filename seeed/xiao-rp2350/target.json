@@ -1,6 +1,6 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/target/raspberrypi/rp2350"],
+    "inherits": ["pkg:go.helvionics.tech/soc/target/raspberrypi/rp2350"],
     "build-tags": ["soc.defaultplatform"],
     "default-stack-size": 8192,
-    "boardpackage": "github.com/helvionics/board/seeed/xiao-rp2350"
+    "boardpackage": "go.helvionics.tech/board/seeed/xiao-rp2350"
 }

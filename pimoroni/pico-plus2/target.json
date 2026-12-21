@@ -1,5 +1,5 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/target/raspberrypi/rp2350"],
+    "inherits": ["pkg:go.helvionics.tech/soc/target/raspberrypi/rp2350"],
     "build-tags": ["soc.defaultplatform", "soc.rp2350b", "soc.psram"],
     "serial-port": ["2e8a:000F"],
     "default-stack-size": 8192,
@@ -7,5 +7,5 @@
         "--defsym=__flash_size=16M",
         "--defsym=__psram_size=8M"
     ],
-    "boardpackage": "github.com/helvionics/board/pimoroni/pico-plus2"
+    "boardpackage": "go.helvionics.tech/board/pimoroni/pico-plus2"
 }

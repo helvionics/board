@@ -1,5 +1,5 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/target/st/stm32f407"],
+    "inherits": ["pkg:go.helvionics.tech/soc/target/st/stm32f407"],
     "openocd-interface": "stlink-v2",
-    "boardpackage": "github.com/helvionics/board/st/stm32f4disco"
+    "boardpackage": "go.helvionics.tech/board/st/stm32f4disco"
 }

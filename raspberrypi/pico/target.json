@@ -1,8 +1,8 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/target/raspberrypi/rp2040"],
+    "inherits": ["pkg:go.helvionics.tech/soc/target/raspberrypi/rp2040"],
     "build-tags": ["soc.defaultplatform"],
     "default-stack-size": 8192,
     "ldflags": ["--defsym=__flash_size=2048K"],
     "extra-files": ["pico-boot-stage2.S"],
-    "boardpackage": "github.com/helvionics/board/raspberrypi/pico"
+    "boardpackage": "go.helvionics.tech/board/raspberrypi/pico"
 }

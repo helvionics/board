@@ -3,7 +3,7 @@ package board
 import (
 	_ "unsafe"
 
-	"github.com/helvionics/soc/mcu/espressif/esp32"
+	"go.helvionics.tech/soc/mcu/espressif/esp32"
 )
 
 // Name is the canonical board identifier.
@@ -27,11 +27,11 @@ func Serial() Console {
 	return esp32.DefaultSerial()
 }
 
-//go:linkname boardInit0 github.com/helvionics/soc/mcu/espressif/esp32.boardInit0
+//go:linkname boardInit0 go.helvionics.tech/soc/mcu/espressif/esp32.boardInit0
 //go:noheap
 func boardInit0() {}
 
-//go:linkname boardInit1 github.com/helvionics/soc/mcu/espressif/esp32.boardInit1
+//go:linkname boardInit1 go.helvionics.tech/soc/mcu/espressif/esp32.boardInit1
 func boardInit1() {
 	esp32.InitConsole(esp32.GPIO24, esp32.GPIO23)
 }

@@ -1,10 +1,10 @@
 package board
 
 import (
-	"github.com/helvionics/soc/hal"
-	"github.com/helvionics/soc/mcu/st/stm32"
-	"github.com/helvionics/soc/mcu/st/stm32/deepsleep"
-	"github.com/helvionics/soc/mcu/st/stm32/watchdog"
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/mcu/st/stm32"
+	"go.helvionics.tech/soc/mcu/st/stm32/deepsleep"
+	"go.helvionics.tech/soc/mcu/st/stm32/watchdog"
 )
 
 func Flash() hal.BlockDevice      { return stm32.HALFlash() }

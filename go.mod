@@ -1,5 +1,5 @@
-module github.com/helvionics/board
+module go.helvionics.tech/board
 
 go 1.24
 
-require github.com/helvionics/soc v0.0.0
+require go.helvionics.tech/soc v0.0.0

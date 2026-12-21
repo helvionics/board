@@ -1,4 +1,4 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/target/espressif/esp32s3"],
-    "boardpackage": "github.com/helvionics/board/adafruit/feather-esp32s3-tft"
+    "inherits": ["pkg:go.helvionics.tech/soc/target/espressif/esp32s3"],
+    "boardpackage": "go.helvionics.tech/board/adafruit/feather-esp32s3-tft"
 }

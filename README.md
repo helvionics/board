@@ -1,6 +1,6 @@
-# Helvionics Board Packages (`github.com/helvionics/board`)
+# Helvionics Board Packages (`go.helvionics.tech/board`)
 
-Out-of-tree TinyGo board definitions built on [github.com/helvionics/soc](https://github.com/helvionics/soc). Every board exposes a standardized `package board` API (imported virtually as `import "board"` via TinyGo's `boardpackage` loader).
+Out-of-tree TinyGo board definitions built on [go.helvionics.tech/soc](https://github.com/helvionics/soc). Every board exposes a standardized `package board` API (imported virtually as `import "board"` via TinyGo's `boardpackage` loader).
 
 ## Supported Boards
 
@@ -51,8 +51,8 @@ Each board package exports:
 
 ## Usage
 
-Select any board with `-target=pkg:github.com/helvionics/board/<vendor>/<board>`:
+Select any board with `-target=pkg:go.helvionics.tech/board/<vendor>/<board>`:
 
 ```bash
-tinygo build -o firmware.uf2 -target=pkg:github.com/helvionics/board/pimoroni/tiny-2350 ./blinky
+tinygo build -o firmware.uf2 -target=pkg:go.helvionics.tech/board/pimoroni/tiny-2350 ./blinky
 ```

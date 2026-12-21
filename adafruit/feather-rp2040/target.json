@@ -1,9 +1,9 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/target/raspberrypi/rp2040"],
+    "inherits": ["pkg:go.helvionics.tech/soc/target/raspberrypi/rp2040"],
     "build-tags": ["soc.defaultplatform"],
     "serial-port": ["239a:80f1"],
     "default-stack-size": 8192,
     "ldflags": ["--defsym=__flash_size=8192K"],
     "extra-files": ["feather-rp2040-boot-stage2.S"],
-    "boardpackage": "github.com/helvionics/board/adafruit/feather-rp2040"
+    "boardpackage": "go.helvionics.tech/board/adafruit/feather-rp2040"
 }

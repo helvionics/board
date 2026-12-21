@@ -1,7 +1,7 @@
 {
-    "inherits": ["pkg:github.com/helvionics/soc/target/nordic/nrf52833"],
+    "inherits": ["pkg:go.helvionics.tech/soc/target/nordic/nrf52833"],
     "flash-method": "msd",
     "msd-volume-name": ["MICROBIT"],
     "msd-firmware-name": "firmware.hex",
-    "boardpackage": "github.com/helvionics/board/bbc/microbit-v2"
+    "boardpackage": "go.helvionics.tech/board/bbc/microbit-v2"
 }
