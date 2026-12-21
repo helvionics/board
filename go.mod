@@ -2,4 +2,4 @@ module go.helvionics.tech/board
 
 go 1.24
 
-require go.helvionics.tech/soc v0.1.0
+require go.helvionics.tech/soc v0.1.1
