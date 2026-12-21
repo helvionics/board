@@ -1,0 +1,11 @@
+{
+    "inherits": ["pkg:go.helvionics.tech/soc/target/microchip/atmega328p"],
+    "ldflags": [
+        "--defsym=_bootloader_size=512",
+        "--defsym=_stack_size=512"
+    ],
+    "flash-command": "avrdude -c arduino -p atmega328p -P {port} -U flash:w:{hex}:i",
+    "serial-port": ["2341:0043", "2341:0001", "2a03:0043", "2341:0243"],
+    "emulator": "simavr -m atmega328p -f 16000000 {}",
+    "boardpackage": "go.helvionics.tech/board/arduino/uno"
+}

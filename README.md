@@ -41,6 +41,9 @@ Out-of-tree TinyGo board definitions built on [go.helvionics.tech/soc](https://g
 - `st/nucleo-wl55jc` (STM32WL55)
 - `st/stm32f4disco` (STM32F407)
 
+### AVR
+- `arduino/uno` (ATmega328P)
+
 ## Standard `board` API
 
 Each board package exports:
