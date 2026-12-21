@@ -3,6 +3,7 @@ package board
 import (
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal/usb"
 	"go.helvionics.tech/soc/mcu/raspberrypi/rp2"
 )
 
@@ -28,6 +29,8 @@ const (
 	A3 = D3
 
 	NEOPIXEL       = rp2.GPIO12
+	WS2812         = rp2.GPIO12
+	NEO_PWR        = rp2.GPIO11
 	NEOPIXEL_POWER = rp2.GPIO11
 
 	LED       = rp2.GPIO17
@@ -43,10 +46,17 @@ const (
 	SPI0_SCK_PIN = D8
 	SPI0_SDO_PIN = D10
 	SPI0_SDI_PIN = D9
+	SPI1_SCK_PIN = rp2.NoPin
+	SPI1_SDO_PIN = rp2.NoPin
+	SPI1_SDI_PIN = rp2.NoPin
 
 	UART0_TX_PIN = rp2.GPIO0
 	UART0_RX_PIN = rp2.GPIO1
+	UART_TX_PIN  = UART0_TX_PIN
+	UART_RX_PIN  = UART0_RX_PIN
 )
+
+var DefaultUART = rp2.UART0
 
 // Onboard RGB LED on Seeed XIAO RP2040 is active-low.
 func InitLED() {
@@ -73,5 +83,9 @@ func boardInit0() {}
 
 //go:linkname boardInit1 go.helvionics.tech/soc/mcu/raspberrypi/rp2.boardInit1
 func boardInit1() {
+	usb.DefaultVendorID = 0x2E8A
+	usb.DefaultProductID = 0x000A
+	usb.DefaultManufacturer = "Seeed"
+	usb.DefaultProduct = "XIAO RP2040"
 	rp2.InitConsole(UART0_TX_PIN, UART0_RX_PIN)
 }

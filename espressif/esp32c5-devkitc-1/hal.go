@@ -20,7 +20,7 @@ func PSRAM() []byte               { return esp32.PSRAM() }
 func InitUSB()                    { esp32.InitUSB() }
 
 func DefaultI2C() (hal.I2C, error) {
-	if err := esp32.I2C0.Configure(esp32.I2CConfig{SDA: esp32.GPIO4, SCL: esp32.GPIO5}); err != nil {
+	if err := esp32.I2C0.Configure(esp32.I2CConfig{SDA: SDA_PIN, SCL: SCL_PIN}); err != nil {
 		return nil, err
 	}
 	return esp32.I2C0, nil

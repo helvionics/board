@@ -1,6 +1,7 @@
 {
     "inherits": ["pkg:go.helvionics.tech/soc/target/nordic/nrf52833"],
     "flash-method": "msd",
+    "openocd-interface": "cmsis-dap",
     "msd-volume-name": ["MICROBIT"],
     "msd-firmware-name": "firmware.hex",
     "boardpackage": "go.helvionics.tech/board/bbc/microbit-v2"

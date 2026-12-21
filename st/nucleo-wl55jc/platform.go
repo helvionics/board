@@ -10,12 +10,36 @@ import (
 const Name = "st/nucleo-wl55jc"
 
 const (
-	LED         = stm32.PB11
-	BUTTON      = stm32.PA0
-	UART_TX_PIN = stm32.PA2
-	UART_RX_PIN = stm32.PA3
-	SDA_PIN     = stm32.PA10
-	SCL_PIN     = stm32.PA9
+	LED_BLUE  = stm32.PB15
+	LED_GREEN = stm32.PB9
+	LED_RED   = stm32.PB11
+	LED       = LED_RED
+
+	BTN1   = stm32.PA0
+	BTN2   = stm32.PA1
+	BTN3   = stm32.PC6
+	BUTTON = BTN1
+
+	SPI0_NSS_PIN = stm32.PA4
+	SPI0_SCK_PIN = stm32.PA5
+	SPI0_SDO_PIN = stm32.PA6
+	SPI0_SDI_PIN = stm32.PA7
+
+	UART1_TX_PIN = stm32.PB6
+	UART1_RX_PIN = stm32.PB7
+	UART2_TX_PIN = stm32.PA2
+	UART2_RX_PIN = stm32.PA3
+	UART_TX_PIN  = UART2_TX_PIN
+	UART_RX_PIN  = UART2_RX_PIN
+
+	I2C1_SCL_PIN = stm32.PA9
+	I2C1_SDA_PIN = stm32.PA10
+	I2C2_SCL_PIN = stm32.PA12
+	I2C2_SDA_PIN = stm32.PA11
+	I2C0_SDA_PIN = I2C1_SDA_PIN
+	I2C0_SCL_PIN = I2C1_SCL_PIN
+	SDA_PIN      = I2C0_SDA_PIN
+	SCL_PIN      = I2C0_SCL_PIN
 )
 
 func InitLED() {

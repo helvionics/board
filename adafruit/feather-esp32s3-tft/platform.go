@@ -34,6 +34,11 @@ const (
 	SPI1_SCK_PIN  = esp32.GPIO36
 	SPI1_MOSI_PIN = esp32.GPIO35
 	SPI1_MISO_PIN = esp32.GPIO37
+	SPI1_CS_PIN   = esp32.NoPin
+	SPI2_SCK_PIN  = esp32.NoPin
+	SPI2_MOSI_PIN = esp32.NoPin
+	SPI2_MISO_PIN = esp32.NoPin
+	SPI2_CS_PIN   = esp32.NoPin
 
 	TFT_I2C_POWER = esp32.GPIO21
 	TFT_CS        = esp32.GPIO7
@@ -44,8 +49,12 @@ const (
 	NEOPIXEL       = esp32.GPIO33
 	NEOPIXEL_POWER = esp32.GPIO34
 
+	TX           = esp32.GPIO1
+	RX           = esp32.GPIO2
 	UART0_TX_PIN = esp32.GPIO1
 	UART0_RX_PIN = esp32.GPIO2
+	UART_TX_PIN  = UART0_TX_PIN
+	UART_RX_PIN  = UART0_RX_PIN
 )
 
 func InitLED() {

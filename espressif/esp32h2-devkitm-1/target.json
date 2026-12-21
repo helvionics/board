@@ -1,4 +1,7 @@
 {
     "inherits": ["pkg:go.helvionics.tech/soc/target/espressif/esp32h2"],
+    "flash-method": "esp32flash",
+    "serial": "uart",
+    "serial-port": ["10c4:ea60"],
     "boardpackage": "go.helvionics.tech/board/espressif/esp32h2-devkitm-1"
 }

@@ -25,6 +25,13 @@ const (
 	D12 = avr.PB4
 	D13 = avr.PB5
 
+	ADC0 = avr.PC0
+	ADC1 = avr.PC1
+	ADC2 = avr.PC2
+	ADC3 = avr.PC3
+	ADC4 = avr.PC4
+	ADC5 = avr.PC5
+
 	LED         = D13
 	BUTTON      = D2
 	UART_TX_PIN = D1

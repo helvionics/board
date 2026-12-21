@@ -9,7 +9,17 @@ import (
 // Name is the canonical board identifier.
 const Name = "espressif/esp32c3-generic"
 
-const LED = esp32.GPIO8
+const (
+	LED = esp32.GPIO8
+
+	SDA_PIN = esp32.NoPin
+	SCL_PIN = esp32.NoPin
+
+	UART0_TX_PIN = esp32.GPIO21
+	UART0_RX_PIN = esp32.GPIO20
+	UART_TX_PIN  = UART0_TX_PIN
+	UART_RX_PIN  = UART0_RX_PIN
+)
 
 // InitLED configures the onboard LED pin as output, initially off.
 func InitLED() {

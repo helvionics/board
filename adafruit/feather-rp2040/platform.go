@@ -3,6 +3,7 @@ package board
 import (
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal/usb"
 	"go.helvionics.tech/soc/mcu/raspberrypi/rp2"
 )
 
@@ -46,7 +47,11 @@ const (
 	UART0_RX_PIN = rp2.GPIO1
 	UART1_TX_PIN = rp2.GPIO8
 	UART1_RX_PIN = rp2.GPIO9
+	UART_TX_PIN  = UART0_TX_PIN
+	UART_RX_PIN  = UART0_RX_PIN
 )
+
+var DefaultUART = rp2.UART0
 
 func InitLED() {
 	LED.Configure(rp2.PinConfig{Mode: rp2.PinOutput})
@@ -70,5 +75,9 @@ func boardInit0() {}
 
 //go:linkname boardInit1 go.helvionics.tech/soc/mcu/raspberrypi/rp2.boardInit1
 func boardInit1() {
+	usb.DefaultVendorID = 0x239A
+	usb.DefaultProductID = 0x80F1
+	usb.DefaultManufacturer = "Adafruit"
+	usb.DefaultProduct = "Feather RP2040"
 	rp2.InitConsole(UART0_TX_PIN, UART0_RX_PIN)
 }

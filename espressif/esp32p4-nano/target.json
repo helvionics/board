@@ -1,4 +1,6 @@
 {
     "inherits": ["pkg:go.helvionics.tech/soc/target/espressif/esp32p4"],
+    "default-stack-size": 65536,
+    "serial-port": ["1a86:55d3"],
     "boardpackage": "go.helvionics.tech/board/espressif/esp32p4-nano"
 }

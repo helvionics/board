@@ -9,7 +9,32 @@ import (
 // Name is the canonical board identifier.
 const Name = "espressif/esp32c5-devkitc-1"
 
-const LED = esp32.GPIO27
+const (
+	A0 = esp32.GPIO1
+	A1 = esp32.GPIO2
+	A2 = esp32.GPIO3
+	A3 = esp32.GPIO4
+	A4 = esp32.GPIO5
+	A5 = esp32.GPIO6
+
+	BUTTON   = esp32.GPIO28
+	WS2812   = esp32.GPIO27
+	NEOPIXEL = WS2812
+	LED      = WS2812
+
+	SDA_PIN = esp32.GPIO0
+	SCL_PIN = esp32.GPIO1
+
+	SPI_CS_PIN  = esp32.GPIO6
+	SPI_SDO_PIN = esp32.GPIO8
+	SPI_SDI_PIN = esp32.GPIO9
+	SPI_SCK_PIN = esp32.GPIO10
+
+	UART0_TX_PIN = esp32.GPIO11
+	UART0_RX_PIN = esp32.GPIO12
+	UART_TX_PIN  = UART0_TX_PIN
+	UART_RX_PIN  = UART0_RX_PIN
+)
 
 func InitLED() {
 	LED.Configure(esp32.PinConfig{Mode: esp32.PinOutput})
