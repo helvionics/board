@@ -1,10 +1,14 @@
 package board
 
 import (
+	"runtime/interrupt"
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/hal/usb"
 	"go.helvionics.tech/soc/mcu/raspberrypi/rp2"
+	"go.helvionics.tech/soc/mcu/raspberrypi/rp2/reg"
 )
 
 // Name is the canonical board identifier.
@@ -51,7 +55,31 @@ const (
 	UART_RX_PIN  = UART0_RX_PIN
 )
 
-var DefaultUART = rp2.UART0
+// Board peripherals wired on the Adafruit Feather RP2040 PCB.
+var (
+	_UART0      = rp2.UART{Buffer: rp2.NewRingBuffer(), Bus: reg.UART0}
+	UART0       = &_UART0
+	_UART1      = rp2.UART{Buffer: rp2.NewRingBuffer(), Bus: reg.UART1}
+	UART1       = &_UART1
+	DefaultUART = UART0
+
+	I2C0 = &rp2.I2C{Bus: reg.I2C0}
+	I2C1 = &rp2.I2C{Bus: reg.I2C1}
+
+	SPI0 = &rp2.SPI{Bus: reg.SPI0}
+	SPI1 = &rp2.SPI{Bus: reg.SPI1}
+
+	PWM0 = rp2.NewPWM(0)
+	PWM1 = rp2.NewPWM(1)
+	PWM2 = rp2.NewPWM(2)
+	PWM3 = rp2.NewPWM(3)
+	PWM4 = rp2.NewPWM(4)
+	PWM5 = rp2.NewPWM(5)
+	PWM6 = rp2.NewPWM(6)
+	PWM7 = rp2.NewPWM(7)
+
+	RTC = rp2.NewRTC()
+)
 
 func InitLED() {
 	LED.Configure(rp2.PinConfig{Mode: rp2.PinOutput})
@@ -62,22 +90,29 @@ func SetLED(on bool) { LED.Set(on) }
 func ToggleLED()     { LED.Set(!LED.Get()) }
 
 // Console is the active serial console interface selected by -serial={usb,uart,none}.
-type Console = rp2.Console
+type Console = hal.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return rp2.DefaultSerial()
+	return console.Get()
 }
 
-//go:linkname boardInit0 go.helvionics.tech/soc/mcu/raspberrypi/rp2.boardInit0
+//go:linkname platformInit0 runtime.platformInit0
 //go:noheap
-func boardInit0() {}
+func platformInit0() {
+	rp2.InitPlatform0()
+}
 
-//go:linkname boardInit1 go.helvionics.tech/soc/mcu/raspberrypi/rp2.boardInit1
-func boardInit1() {
+//go:linkname platformInit1 runtime.platformInit1
+func platformInit1() {
 	usb.DefaultVendorID = 0x239A
 	usb.DefaultProductID = 0x80F1
 	usb.DefaultManufacturer = "Adafruit"
 	usb.DefaultProduct = "Feather RP2040"
-	rp2.InitConsole(UART0_TX_PIN, UART0_RX_PIN)
+	initConsole()
+	rp2.InitPlatform1()
+}
+
+func init() {
+	UART1.Interrupt = interrupt.New(reg.IRQ_UART1_IRQ, _UART1.HandleInterrupt)
 }

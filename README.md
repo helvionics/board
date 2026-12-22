@@ -66,6 +66,21 @@ Each board package exports:
 - Storage & Memory: `Flash() hal.BlockDevice`, `FlashDataStart() uintptr`, `FlashDataEnd() uintptr`, `PSRAM() []byte`
 - System & Peripherals: `GetRNG() (uint32, error)`, `ResetReason() hal.ResetCause`, `ResetReasonRaw() uint32`, `CPUReset()`, `Watchdog() hal.Watchdog`, `DeepSleep() hal.DeepSleep`, `InitUSB()`, `DefaultI2C() (hal.I2C, error)`
 
+Boards also own the peripheral instances of their chip, such as `UART0`, `SPI0`, `I2C0`, `PWM0`, `I2S0`, `TCC0` or `TIM1`; `soc` only provides the driver types and constructors. STM32 boards choose the timer behind the runtime clock with `stm32.SetTickTimer(reg.TIMx)` in `platformInit0`. Do not use that timer for anything else.
+
+## Board Settings
+
+The SoC targets have no defaults for these, so a board sets them in its `target.json` or `platformInit0`:
+
+| SoC | Setting |
+| :--- | :--- |
+| RP2040, RP2350, RT1062 | `--defsym=__flash_size=<size>` |
+| RP2040 | Second stage bootloader: inherit `soc/target/raspberrypi/rp2040/boot2` and define the flash chip parameters with `-DBOARD_...` in `cflags` |
+| RT1062 | `.flash_config` section with the FlexSPI configuration block, see `pjrc/teensy4` |
+| SAMD21, SAMD51 | `--defsym=_bootloader_size=<size>`, 0 without a bootloader |
+| RP2350, ESP32, ESP32-S3, ESP32-P4 with PSRAM | `soc.psram` build tag and `--defsym=__psram_size=<size>` |
+| RP2350 with PSRAM | `rp2.SetPSRAMCSPin(pin)` before `rp2.InitPlatform0()` |
+
 ## Usage
 
 Select any board with `-target=pkg:go.helvionics.tech/board/<vendor>/<board>`:

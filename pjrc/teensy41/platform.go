@@ -4,6 +4,8 @@ import (
 	"runtime/interrupt"
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/hal/usb"
 	"go.helvionics.tech/soc/mcu/nxp/imxrt"
 	nxp "go.helvionics.tech/soc/mcu/nxp/imxrt/reg"
@@ -238,11 +240,11 @@ func SetLED(on bool) { LED.Set(on) }
 func ToggleLED()     { LED.Set(!LED.Get()) }
 
 // Console is the active serial console interface selected by -serial={usb,uart,none}.
-type Console = imxrt.Console
+type Console = hal.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return imxrt.DefaultSerial()
+	return console.Get()
 }
 
 func handleUART1(intr interrupt.Interrupt) { UART1.HandleInterrupt(intr) }
@@ -254,12 +256,14 @@ func handleUART6(intr interrupt.Interrupt) { UART6.HandleInterrupt(intr) }
 func handleUART7(intr interrupt.Interrupt) { UART7.HandleInterrupt(intr) }
 func handleUART8(intr interrupt.Interrupt) { UART8.HandleInterrupt(intr) }
 
-//go:linkname boardInit0 go.helvionics.tech/soc/mcu/nxp/imxrt.boardInit0
+//go:linkname platformInit0 runtime.platformInit0
 //go:noheap
-func boardInit0() {}
+func platformInit0() {
+	imxrt.InitPlatform0()
+}
 
-//go:linkname boardInit1 go.helvionics.tech/soc/mcu/nxp/imxrt.boardInit1
-func boardInit1() {
+//go:linkname platformInit1 runtime.platformInit1
+func platformInit1() {
 	usb.DefaultVendorID = 0x16C0
 	usb.DefaultProductID = 0x0483
 	usb.DefaultManufacturer = "PJRC"
@@ -273,5 +277,5 @@ func boardInit1() {
 	UART6.Interrupt = interrupt.New(nxp.IRQ_LPUART1, handleUART6)
 	UART7.Interrupt = interrupt.New(nxp.IRQ_LPUART7, handleUART7)
 	UART8.Interrupt = interrupt.New(nxp.IRQ_LPUART5, handleUART8)
-	imxrt.InitConsole(UART1, UART_TX_PIN, UART_RX_PIN)
+	initConsole()
 }

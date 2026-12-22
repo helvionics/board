@@ -3,7 +3,10 @@ package board
 import (
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/mcu/st/stm32"
+	"go.helvionics.tech/soc/mcu/st/stm32/reg"
 )
 
 // Name is the canonical board identifier.
@@ -68,20 +71,62 @@ func InitLED() {
 func SetLED(on bool) { LED.Set(on) }
 func ToggleLED()     { LED.Set(!LED.Get()) }
 
+// Board peripherals wired on the STM32F4-Discovery PCB.
+var (
+	_UART1 = stm32.UART{
+		Buffer:            stm32.NewRingBuffer(),
+		Bus:               reg.USART2,
+		TxAltFuncSelector: stm32.AF7_USART1_2_3,
+		RxAltFuncSelector: stm32.AF7_USART1_2_3,
+	}
+	UART1       = &_UART1
+	DefaultUART = UART1
+
+	SPI0 = &stm32.SPI{
+		Bus:             reg.SPI1,
+		AltFuncSelector: stm32.AF5_SPI1_SPI2,
+	}
+	SPI1 = SPI0
+
+	I2C0 = &stm32.I2C{
+		Bus:             reg.I2C1,
+		AltFuncSelector: stm32.AF4_I2C1_2_3,
+	}
+
+	// Timers. TIM2 drives the runtime clock; see platformInit0.
+	TIM1  = stm32.NewTIM1()
+	TIM2  = stm32.NewTIM2()
+	TIM3  = stm32.NewTIM3()
+	TIM4  = stm32.NewTIM4()
+	TIM5  = stm32.NewTIM5()
+	TIM6  = stm32.NewTIM6()
+	TIM7  = stm32.NewTIM7()
+	TIM8  = stm32.NewTIM8()
+	TIM9  = stm32.NewTIM9()
+	TIM10 = stm32.NewTIM10()
+	TIM11 = stm32.NewTIM11()
+	TIM12 = stm32.NewTIM12()
+	TIM13 = stm32.NewTIM13()
+	TIM14 = stm32.NewTIM14()
+)
+
 // Console is the active serial console interface selected by -serial={usb,uart,none}.
-type Console = stm32.Console
+type Console = hal.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return stm32.DefaultSerial()
+	return console.Get()
 }
 
-//go:linkname boardInit0 go.helvionics.tech/soc/mcu/st/stm32.boardInit0
+//go:linkname platformInit0 runtime.platformInit0
 //go:noheap
-func boardInit0() {
+func platformInit0() {
+	stm32.SetXtalHz(8_000_000)
+	stm32.SetTickTimer(reg.TIM2)
+	stm32.InitPlatform0()
 }
 
-//go:linkname boardInit1 go.helvionics.tech/soc/mcu/st/stm32.boardInit1
-func boardInit1() {
-	stm32.InitConsole(stm32.UART1, UART_TX_PIN, UART_RX_PIN)
+//go:linkname platformInit1 runtime.platformInit1
+func platformInit1() {
+	initConsole()
 }

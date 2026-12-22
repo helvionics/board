@@ -1,10 +1,14 @@
 package board
 
 import (
+	"runtime/interrupt"
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/hal/usb"
 	"go.helvionics.tech/soc/mcu/microchip/sam"
+	"go.helvionics.tech/soc/mcu/microchip/sam/reg"
 )
 
 // Name is the canonical board identifier.
@@ -57,12 +61,22 @@ const (
 	I2S_WS_PIN  = sam.NoPin
 )
 
+// Board peripherals wired on the Adafruit Feather M0 PCB.
 var (
-	UART0       = sam.UART0
-	UART1       = sam.UART1
+	_UART0      = sam.UART{Buffer: sam.NewRingBuffer(), Bus: reg.SERCOM0_USART, SERCOM: 0}
+	UART0       = &_UART0
+	_UART1      = sam.UART{Buffer: sam.NewRingBuffer(), Bus: reg.SERCOM1_USART, SERCOM: 1}
+	UART1       = &_UART1
 	DefaultUART = UART1
-	I2C0        = sam.I2C0
-	SPI0        = sam.SPI0
+	I2C0        = &sam.I2C{Bus: reg.SERCOM3_I2CM, SERCOM: 3}
+	SPI0        = &sam.SPI{Bus: reg.SERCOM4_SPI, SERCOM: 4}
+
+	I2S0 = &sam.I2S{Bus: reg.I2S}
+	DAC0 = sam.DAC{}
+
+	TCC0 = (*sam.TCC)(reg.TCC0)
+	TCC1 = (*sam.TCC)(reg.TCC1)
+	TCC2 = (*sam.TCC)(reg.TCC2)
 )
 
 func InitLED() {
@@ -74,22 +88,28 @@ func SetLED(on bool) { LED.Set(on) }
 func ToggleLED()     { LED.Set(!LED.Get()) }
 
 // Console is the active serial console interface selected by -serial={usb,uart,none}.
-type Console = sam.Console
+type Console = hal.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return sam.DefaultSerial()
+	return console.Get()
 }
 
-//go:linkname boardInit0 go.helvionics.tech/soc/mcu/microchip/sam.boardInit0
+//go:linkname platformInit0 runtime.platformInit0
 //go:noheap
-func boardInit0() {}
+func platformInit0() {
+	sam.InitPlatform0()
+}
 
-//go:linkname boardInit1 go.helvionics.tech/soc/mcu/microchip/sam.boardInit1
-func boardInit1() {
+//go:linkname platformInit1 runtime.platformInit1
+func platformInit1() {
 	usb.DefaultVendorID = 0x239A
 	usb.DefaultProductID = 0x801B
 	usb.DefaultManufacturer = "Adafruit"
 	usb.DefaultProduct = "Adafruit Feather M0 Express"
-	sam.InitConsole(DefaultUART, UART_TX_PIN, UART_RX_PIN)
+	initConsole()
+}
+
+func init() {
+	UART0.Interrupt = interrupt.New(reg.IRQ_SERCOM0, _UART0.HandleInterrupt)
 }

@@ -1,9 +1,13 @@
 package board
 
 import (
+	"runtime/interrupt"
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/mcu/st/stm32"
+	"go.helvionics.tech/soc/mcu/st/stm32/reg"
 )
 
 // Name is the canonical board identifier.
@@ -50,20 +54,65 @@ func InitLED() {
 func SetLED(on bool) { LED.Set(on) }
 func ToggleLED()     { LED.Set(!LED.Get()) }
 
-// Console is the active serial console interface selected by -serial={usb,uart,none}.
-type Console = stm32.Console
+// Board peripherals wired on the Nucleo-WL55JC PCB.
+var (
+	_UART0 = stm32.UART{
+		Buffer:            stm32.NewRingBuffer(),
+		Bus:               reg.USART2,
+		TxAltFuncSelector: 7,
+		RxAltFuncSelector: 7,
+	}
+	UART0  = &_UART0
+	_UART1 = stm32.UART{
+		Buffer:            stm32.NewRingBuffer(),
+		Bus:               reg.USART1,
+		TxAltFuncSelector: 7,
+		RxAltFuncSelector: 7,
+	}
+	UART1       = &_UART1
+	DefaultUART = UART0
+
+	I2C1 = &stm32.I2C{
+		Bus:             reg.I2C1,
+		AltFuncSelector: 4,
+	}
+	I2C2 = &stm32.I2C{
+		Bus:             reg.I2C2,
+		AltFuncSelector: 4,
+	}
+	I2C0 = I2C1
+
+	SPI3 = &stm32.SPI{
+		Bus: reg.SPI3,
+	}
+
+	// Timers. TIM1 drives the runtime clock; see platformInit0.
+	TIM1  = stm32.NewTIM1()
+	TIM2  = stm32.NewTIM2()
+	TIM16 = stm32.NewTIM16()
+	TIM17 = stm32.NewTIM17()
+)
+
+// Console is the active serial console interface selected by -serial={uart,none}.
+type Console = hal.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return stm32.DefaultSerial()
+	return console.Get()
 }
 
-//go:linkname boardInit0 go.helvionics.tech/soc/mcu/st/stm32.boardInit0
+//go:linkname platformInit0 runtime.platformInit0
 //go:noheap
-func boardInit0() {
+func platformInit0() {
+	stm32.SetTickTimer(reg.TIM1)
+	stm32.InitPlatform0()
 }
 
-//go:linkname boardInit1 go.helvionics.tech/soc/mcu/st/stm32.boardInit1
-func boardInit1() {
-	stm32.InitConsole(stm32.UART0, UART_TX_PIN, UART_RX_PIN)
+//go:linkname platformInit1 runtime.platformInit1
+func platformInit1() {
+	initConsole()
+}
+
+func init() {
+	UART1.Interrupt = interrupt.New(reg.IRQ_USART1, _UART1.HandleInterrupt)
 }

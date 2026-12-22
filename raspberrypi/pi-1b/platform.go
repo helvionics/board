@@ -3,6 +3,8 @@ package board
 import (
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/mcu/broadcom/bcm"
 )
 
@@ -23,19 +25,27 @@ func InitLED() {
 func SetLED(on bool) { LED.Set(!on) }
 func ToggleLED()     { LED.Toggle() }
 
+// Board peripherals wired on this PCB.
+var (
+	UART0       = bcm.NewUART()
+	DefaultUART = UART0
+)
+
 // Console is the active serial console interface selected by -serial={uart,none}.
-type Console = bcm.Console
+type Console = hal.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return bcm.DefaultSerial()
+	return console.Get()
 }
 
-//go:linkname boardInit0 go.helvionics.tech/soc/mcu/broadcom/bcm.boardInit0
+//go:linkname platformInit0 runtime.platformInit0
 //go:noheap
-func boardInit0() {}
+func platformInit0() {
+	bcm.InitPlatform0()
+}
 
-//go:linkname boardInit1 go.helvionics.tech/soc/mcu/broadcom/bcm.boardInit1
-func boardInit1() {
-	bcm.InitConsole(bcm.DefaultUART)
+//go:linkname platformInit1 runtime.platformInit1
+func platformInit1() {
+	initConsole()
 }

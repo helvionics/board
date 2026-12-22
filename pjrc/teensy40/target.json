@@ -1,4 +1,5 @@
 {
-    "inherits": ["pkg:go.helvionics.tech/soc/target/nxp/mimxrt1062"],
+    "inherits": ["pkg:go.helvionics.tech/board/pjrc/teensy4"],
+    "ldflags": ["--defsym=__flash_size=2M"],
     "boardpackage": "go.helvionics.tech/board/pjrc/teensy40"
 }

@@ -20,10 +20,10 @@ func PSRAM() []byte               { return rp2.PSRAM() }
 func InitUSB()                    { rp2.InitUSB() }
 
 func DefaultI2C() (hal.I2C, error) {
-	if err := rp2.I2C0.Configure(rp2.I2CConfig{SDA: rp2.GPIO4, SCL: rp2.GPIO5}); err != nil {
+	if err := I2C0.Configure(rp2.I2CConfig{SDA: rp2.GPIO4, SCL: rp2.GPIO5}); err != nil {
 		return nil, err
 	}
-	return rp2.I2C0, nil
+	return I2C0, nil
 }
 
 func Button() hal.InputPin {

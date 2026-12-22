@@ -1,10 +1,14 @@
 package board
 
 import (
+	"runtime/interrupt"
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/hal/usb"
 	"go.helvionics.tech/soc/mcu/microchip/sam"
+	"go.helvionics.tech/soc/mcu/microchip/sam/reg"
 )
 
 // Name is the canonical board identifier.
@@ -55,12 +59,24 @@ const (
 	SPI0_SDI_PIN = D23
 )
 
+// Board peripherals wired on the Adafruit Feather M4 PCB.
 var (
-	UART1       = sam.UART1
-	UART2       = sam.UART2
+	_UART1      = sam.UART{Buffer: sam.NewRingBuffer(), Bus: reg.SERCOM5_USART_INT, SERCOM: 5}
+	UART1       = &_UART1
+	_UART2      = sam.UART{Buffer: sam.NewRingBuffer(), Bus: reg.SERCOM0_USART_INT, SERCOM: 0}
+	UART2       = &_UART2
 	DefaultUART = UART1
-	I2C0        = sam.I2C0
-	SPI0        = sam.SPI0
+	I2C0        = &sam.I2C{Bus: reg.SERCOM2_I2CM, SERCOM: 2}
+	SPI0        = &sam.SPI{Bus: reg.SERCOM1_SPIM, SERCOM: 1}
+
+	DAC0 = sam.DAC{Channel: 0}
+	DAC1 = sam.DAC{Channel: 1}
+
+	TCC0 = (*sam.TCC)(reg.TCC0)
+	TCC1 = (*sam.TCC)(reg.TCC1)
+	TCC2 = (*sam.TCC)(reg.TCC2)
+	TCC3 = (*sam.TCC)(reg.TCC3)
+	TCC4 = (*sam.TCC)(reg.TCC4)
 )
 
 func InitLED() {
@@ -72,22 +88,28 @@ func SetLED(on bool) { LED.Set(on) }
 func ToggleLED()     { LED.Set(!LED.Get()) }
 
 // Console is the active serial console interface selected by -serial={usb,uart,none}.
-type Console = sam.Console
+type Console = hal.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return sam.DefaultSerial()
+	return console.Get()
 }
 
-//go:linkname boardInit0 go.helvionics.tech/soc/mcu/microchip/sam.boardInit0
+//go:linkname platformInit0 runtime.platformInit0
 //go:noheap
-func boardInit0() {}
+func platformInit0() {
+	sam.InitPlatform0()
+}
 
-//go:linkname boardInit1 go.helvionics.tech/soc/mcu/microchip/sam.boardInit1
-func boardInit1() {
+//go:linkname platformInit1 runtime.platformInit1
+func platformInit1() {
 	usb.DefaultVendorID = 0x239A
 	usb.DefaultProductID = 0x8022
 	usb.DefaultManufacturer = "Adafruit"
 	usb.DefaultProduct = "Adafruit Feather M4"
-	sam.InitConsole(DefaultUART, UART_TX_PIN, UART_RX_PIN)
+	initConsole()
+}
+
+func init() {
+	UART2.Interrupt = interrupt.New(reg.IRQ_SERCOM0_2, _UART2.HandleInterrupt)
 }

@@ -1,9 +1,13 @@
 package board
 
 import (
+	"runtime/interrupt"
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/mcu/st/stm32"
+	"go.helvionics.tech/soc/mcu/st/stm32/reg"
 )
 
 // Name is the canonical board identifier.
@@ -79,20 +83,54 @@ func InitLED() {
 func SetLED(on bool) { LED.Set(!on) }
 func ToggleLED()     { LED.Set(!LED.Get()) }
 
-// Console is the active serial console interface selected by -serial={usb,uart,none}.
-type Console = stm32.Console
+// Board peripherals wired on the Blue Pill PCB.
+var (
+	_UART1 = stm32.UART{
+		Buffer: stm32.NewRingBuffer(),
+		Bus:    reg.USART1,
+	}
+	UART1  = &_UART1
+	_UART2 = stm32.UART{
+		Buffer: stm32.NewRingBuffer(),
+		Bus:    reg.USART2,
+	}
+	UART2       = &_UART2
+	DefaultUART = UART1
+
+	SPI0 = &stm32.SPI{Bus: reg.SPI1}
+	SPI1 = SPI0
+
+	I2C0 = &stm32.I2C{Bus: reg.I2C1}
+	I2C1 = I2C0
+
+	// Timers. TIM4 drives the runtime clock; see platformInit0.
+	TIM1 = stm32.NewTIM1()
+	TIM2 = stm32.NewTIM2()
+	TIM3 = stm32.NewTIM3()
+	TIM4 = stm32.NewTIM4()
+)
+
+// Console is the active serial console interface selected by -serial={uart,none}.
+type Console = hal.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return stm32.DefaultSerial()
+	return console.Get()
 }
 
-//go:linkname boardInit0 go.helvionics.tech/soc/mcu/st/stm32.boardInit0
+//go:linkname platformInit0 runtime.platformInit0
 //go:noheap
-func boardInit0() {
+func platformInit0() {
+	stm32.SetXtalHz(8_000_000)
+	stm32.SetTickTimer(reg.TIM4)
+	stm32.InitPlatform0()
 }
 
-//go:linkname boardInit1 go.helvionics.tech/soc/mcu/st/stm32.boardInit1
-func boardInit1() {
-	stm32.InitConsole(stm32.UART1, UART_TX_PIN, UART_RX_PIN)
+//go:linkname platformInit1 runtime.platformInit1
+func platformInit1() {
+	initConsole()
+}
+
+func init() {
+	UART2.Interrupt = interrupt.New(reg.IRQ_USART2, _UART2.HandleInterrupt)
 }

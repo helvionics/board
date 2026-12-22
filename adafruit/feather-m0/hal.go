@@ -19,10 +19,10 @@ func PSRAM() []byte               { return sam.PSRAM() }
 func InitUSB()                    { sam.InitUSB() }
 
 func DefaultI2C() (hal.I2C, error) {
-	if err := sam.I2C0.Configure(sam.I2CConfig{SDA: SDA_PIN, SCL: SCL_PIN}); err != nil {
+	if err := I2C0.Configure(sam.I2CConfig{SDA: SDA_PIN, SCL: SCL_PIN}); err != nil {
 		return nil, err
 	}
-	return sam.I2C0, nil
+	return I2C0, nil
 }
 
 func Button() hal.InputPin {

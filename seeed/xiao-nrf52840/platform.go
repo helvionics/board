@@ -3,8 +3,11 @@ package board
 import (
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/hal/usb"
 	"go.helvionics.tech/soc/mcu/nordic/nrf52"
+	"go.helvionics.tech/soc/mcu/nordic/nrf52/reg"
 )
 
 // Name is the canonical board identifier.
@@ -64,8 +67,6 @@ const (
 	MIC_DIN = nrf52.P0_16
 )
 
-var DefaultUART = nrf52.UART0
-
 func InitLED() {
 	LED.Configure(nrf52.PinConfig{Mode: nrf52.PinOutput})
 	LED.High()
@@ -74,25 +75,43 @@ func InitLED() {
 func SetLED(on bool) { LED.Set(!on) }
 func ToggleLED()     { LED.Set(!LED.Get()) }
 
+// Board peripherals wired on this PCB.
+var (
+	_UART0      = nrf52.UART{Buffer: nrf52.NewRingBuffer()}
+	UART0       = &_UART0
+	DefaultUART = UART0
+	I2C0        = &nrf52.I2C{Bus: reg.TWIM0, BusT: reg.TWIS0}
+	I2C1        = &nrf52.I2C{Bus: reg.TWIM1, BusT: reg.TWIS1}
+	SPI0        = nrf52.NewSPI(reg.SPIM0)
+
+	I2S0 = &nrf52.I2S{Bus: reg.I2S}
+
+	PWM0 = &nrf52.PWM{PWM: reg.PWM0}
+	PWM1 = &nrf52.PWM{PWM: reg.PWM1}
+	PWM2 = &nrf52.PWM{PWM: reg.PWM2}
+	PWM3 = &nrf52.PWM{PWM: reg.PWM3}
+)
+
 // Console is the active serial console interface selected by -serial={usb,uart,none}.
-type Console = nrf52.Console
+type Console = hal.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return nrf52.DefaultSerial()
+	return console.Get()
 }
 
-//go:linkname boardInit0 go.helvionics.tech/soc/mcu/nordic/nrf52.boardInit0
+//go:linkname platformInit0 runtime.platformInit0
 //go:noheap
-func boardInit0() {
+func platformInit0() {
 	nrf52.SetHasLowFrequencyCrystal(true)
+	nrf52.InitPlatform0()
 }
 
-//go:linkname boardInit1 go.helvionics.tech/soc/mcu/nordic/nrf52.boardInit1
-func boardInit1() {
+//go:linkname platformInit1 runtime.platformInit1
+func platformInit1() {
 	usb.DefaultVendorID = 0x2886
 	usb.DefaultProductID = 0x8045
 	usb.DefaultManufacturer = "Seeed"
 	usb.DefaultProduct = "XIAO nRF52840 Sense"
-	nrf52.InitConsole(UART_TX_PIN, UART_RX_PIN)
+	initConsole()
 }

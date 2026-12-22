@@ -3,7 +3,10 @@ package board
 import (
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/mcu/espressif/esp32"
+	"go.helvionics.tech/soc/mcu/espressif/esp32/reg"
 )
 
 // Name is the canonical board identifier.
@@ -50,19 +53,40 @@ func InitLED() {
 func SetLED(on bool) { LED.Set(on) }
 func ToggleLED()     { LED.Set(!LED.Get()) }
 
+// Board peripherals wired on this PCB.
+var (
+	_UART0      = esp32.UART{Buffer: esp32.NewRingBuffer(), Bus: reg.UART0}
+	UART0       = &_UART0
+	DefaultUART = UART0
+	I2C0        = &esp32.I2C{Bus: reg.I2C0}
+
+	SPI2 = &esp32.SPI{Bus: reg.SPI2}
+	SPI0 = SPI2
+
+	I2S0 = &esp32.I2S{Bus: reg.I2S0}
+
+	PWM0 = esp32.NewLEDCPWM(0)
+	PWM1 = esp32.NewLEDCPWM(1)
+	PWM2 = esp32.NewLEDCPWM(2)
+	PWM3 = esp32.NewLEDCPWM(3)
+)
+
 // Console is the active serial console interface selected by -serial={usb,uart,none}.
-type Console = esp32.Console
+type Console = hal.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return esp32.DefaultSerial()
+	return console.Get()
 }
 
-//go:linkname boardInit0 go.helvionics.tech/soc/mcu/espressif/esp32.boardInit0
+//go:linkname platformInit0 runtime.platformInit0
 //go:noheap
-func boardInit0() {}
+func platformInit0() {
+	esp32.InitPlatform0()
+}
 
-//go:linkname boardInit1 go.helvionics.tech/soc/mcu/espressif/esp32.boardInit1
-func boardInit1() {
-	esp32.InitConsole(UART0_TX_PIN, UART0_RX_PIN)
+//go:linkname platformInit1 runtime.platformInit1
+func platformInit1() {
+	esp32.InitPlatform1()
+	initConsole()
 }

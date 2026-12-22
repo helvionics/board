@@ -3,7 +3,10 @@ package board
 import (
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/mcu/st/stm32"
+	"go.helvionics.tech/soc/mcu/st/stm32/reg"
 )
 
 // Name is the canonical board identifier.
@@ -67,20 +70,72 @@ func InitLED() {
 func SetLED(on bool) { LED.Set(on) }
 func ToggleLED()     { LED.Set(!LED.Get()) }
 
-// Console is the active serial console interface selected by -serial={usb,uart,none}.
-type Console = stm32.Console
+// Board peripherals wired on the Nucleo-G0B1RE PCB.
+var (
+	_UART1 = stm32.UART{
+		Buffer:            stm32.NewRingBuffer(),
+		Bus:               reg.USART2,
+		TxAltFuncSelector: stm32.AF1_TIM1_TIM2_TIM3_LPTIM1,
+		RxAltFuncSelector: stm32.AF1_TIM1_TIM2_TIM3_LPTIM1,
+	}
+	UART1       = &_UART1
+	DefaultUART = UART1
+
+	I2C1 = &stm32.I2C{
+		Bus:             reg.I2C1,
+		AltFuncSelector: stm32.AF6_SPI2_USART3_USART4_I2C1,
+	}
+	I2C0 = I2C1
+
+	SPI1 = &stm32.SPI{
+		Bus:             reg.SPI1,
+		AltFuncSelector: stm32.AF0_SYSTEM,
+	}
+	SPI0 = SPI1
+
+	CAN1 = &stm32.FDCAN{
+		Bus:             reg.FDCAN1,
+		TxAltFuncSelect: stm32.AF9_FDCAN1_FDCAN2,
+		RxAltFuncSelect: stm32.AF9_FDCAN1_FDCAN2,
+		Instance:        0,
+	}
+	CAN2 = &stm32.FDCAN{
+		Bus:             reg.FDCAN2,
+		TxAltFuncSelect: stm32.AF3_FDCAN1_FDCAN2,
+		RxAltFuncSelect: stm32.AF3_FDCAN1_FDCAN2,
+		Instance:        1,
+	}
+
+	// Timers. TIM3 drives the runtime clock; see platformInit0.
+	TIM1  = stm32.NewTIM1()
+	TIM2  = stm32.NewTIM2()
+	TIM3  = stm32.NewTIM3()
+	TIM6  = stm32.NewTIM6()
+	TIM7  = stm32.NewTIM7()
+	TIM14 = stm32.NewTIM14()
+	TIM15 = stm32.NewTIM15()
+	TIM16 = stm32.NewTIM16()
+	TIM17 = stm32.NewTIM17()
+
+	WindowWatchdog = stm32.NewWindowWatchdog()
+)
+
+// Console is the active serial console interface selected by -serial={uart,none}.
+type Console = hal.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return stm32.DefaultSerial()
+	return console.Get()
 }
 
-//go:linkname boardInit0 go.helvionics.tech/soc/mcu/st/stm32.boardInit0
+//go:linkname platformInit0 runtime.platformInit0
 //go:noheap
-func boardInit0() {
+func platformInit0() {
+	stm32.SetTickTimer(reg.TIM3)
+	stm32.InitPlatform0()
 }
 
-//go:linkname boardInit1 go.helvionics.tech/soc/mcu/st/stm32.boardInit1
-func boardInit1() {
-	stm32.InitConsole(stm32.UART1, UART_TX_PIN, UART_RX_PIN)
+//go:linkname platformInit1 runtime.platformInit1
+func platformInit1() {
+	initConsole()
 }

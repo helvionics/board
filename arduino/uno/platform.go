@@ -3,6 +3,8 @@ package board
 import (
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/mcu/microchip/avr"
 )
 
@@ -48,19 +50,35 @@ func InitLED() {
 func SetLED(on bool) { LED.Set(on) }
 func ToggleLED()     { LED.Set(!LED.Get()) }
 
+// Board peripherals wired on the Arduino Uno PCB.
+var (
+	_UART0      = avr.NewUART0()
+	UART0       = &_UART0
+	DefaultUART = UART0
+	I2C0        = avr.NewI2C0()
+	SPI0        = avr.NewSPI0()
+
+	Timer0 = avr.NewPWM(0) // 8 bit timer for D5 and D6, also drives the runtime clock
+	Timer1 = avr.NewPWM(1) // 16 bit timer for D9 and D10
+	Timer2 = avr.NewPWM(2) // 8 bit timer for D11 and D3
+)
+
 // Console is the active serial console interface selected by -serial={uart,none}.
-type Console = avr.Console
+type Console = hal.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return avr.DefaultSerial()
+	return console.Get()
 }
 
-//go:linkname boardInit0 go.helvionics.tech/soc/mcu/microchip/avr.boardInit0
+//go:linkname platformInit0 runtime.platformInit0
 //go:noheap
-func boardInit0() {}
+func platformInit0() {
+	avr.SetCPUFrequency(16_000_000)
+	avr.InitPlatform0()
+}
 
-//go:linkname boardInit1 go.helvionics.tech/soc/mcu/microchip/avr.boardInit1
-func boardInit1() {
-	avr.InitConsole(UART_TX_PIN, UART_RX_PIN)
+//go:linkname platformInit1 runtime.platformInit1
+func platformInit1() {
+	initConsole()
 }

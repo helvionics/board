@@ -1,0 +1,8 @@
+{
+    "inherits": ["pkg:go.helvionics.tech/soc/target/nxp/mimxrt1062"],
+    "inheritable-only": true,
+    "serial-port": ["16c0:0483"],
+    "flash-1200-bps-reset": "true",
+    "extra-files": ["flash_config.s"],
+    "flash-command": "teensy_loader_cli -mmcu=imxrt1062 -v -w {hex}"
+}

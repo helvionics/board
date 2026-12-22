@@ -3,7 +3,10 @@ package board
 import (
 	_ "unsafe"
 
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/mcu/st/stm32"
+	"go.helvionics.tech/soc/mcu/st/stm32/reg"
 )
 
 // Name is the canonical board identifier.
@@ -62,20 +65,54 @@ func InitLED() {
 func SetLED(on bool) { LED.Set(on) }
 func ToggleLED()     { LED.Set(!LED.Get()) }
 
-// Console is the active serial console interface selected by -serial={usb,uart,none}.
-type Console = stm32.Console
+// Board peripherals wired on the Nucleo-L432KC PCB.
+var (
+	_UART1 = stm32.UART{
+		Buffer:            stm32.NewRingBuffer(),
+		Bus:               reg.USART2,
+		TxAltFuncSelector: 7,
+		RxAltFuncSelector: 3,
+	}
+	UART1       = &_UART1
+	DefaultUART = UART1
+
+	I2C1 = &stm32.I2C{
+		Bus:             reg.I2C1,
+		AltFuncSelector: 4,
+	}
+	I2C0 = I2C1
+
+	SPI1 = &stm32.SPI{
+		Bus:             reg.SPI1,
+		AltFuncSelector: 5,
+	}
+	SPI0 = SPI1
+
+	// Timers. TIM15 drives the runtime clock; see platformInit0.
+	TIM1  = stm32.NewTIM1()
+	TIM2  = stm32.NewTIM2()
+	TIM6  = stm32.NewTIM6()
+	TIM7  = stm32.NewTIM7()
+	TIM15 = stm32.NewTIM15()
+	TIM16 = stm32.NewTIM16()
+)
+
+// Console is the active serial console interface selected by -serial={uart,none}.
+type Console = hal.Console
 
 // Serial returns the active board console.
 func Serial() Console {
-	return stm32.DefaultSerial()
+	return console.Get()
 }
 
-//go:linkname boardInit0 go.helvionics.tech/soc/mcu/st/stm32.boardInit0
+//go:linkname platformInit0 runtime.platformInit0
 //go:noheap
-func boardInit0() {
+func platformInit0() {
+	stm32.SetTickTimer(reg.TIM15)
+	stm32.InitPlatform0()
 }
 
-//go:linkname boardInit1 go.helvionics.tech/soc/mcu/st/stm32.boardInit1
-func boardInit1() {
-	stm32.InitConsole(stm32.UART1, UART_TX_PIN, UART_RX_PIN)
+//go:linkname platformInit1 runtime.platformInit1
+func platformInit1() {
+	initConsole()
 }

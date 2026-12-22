@@ -18,10 +18,10 @@ func PSRAM() []byte               { return avr.PSRAM() }
 func InitUSB()                    { avr.InitUSB() }
 
 func DefaultI2C() (hal.I2C, error) {
-	if err := avr.I2C0.Configure(avr.I2CConfig{}); err != nil {
+	if err := I2C0.Configure(avr.I2CConfig{}); err != nil {
 		return nil, err
 	}
-	return avr.I2C0, nil
+	return I2C0, nil
 }
 
 func Button() hal.InputPin {

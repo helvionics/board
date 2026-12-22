@@ -1,11 +1,12 @@
 {
     "inherits": ["pkg:go.helvionics.tech/soc/target/raspberrypi/rp2350"],
-    "build-tags": ["soc.defaultplatform", "soc.rp2350b", "soc.psram"],
+    "build-tags": ["soc.rp2350b", "soc.psram"],
     "serial-port": ["2e8a:000F"],
     "default-stack-size": 8192,
     "ldflags": [
         "--defsym=__flash_size=16M",
         "--defsym=__psram_size=8M"
     ],
+    "openocd-interface": "picoprobe",
     "boardpackage": "go.helvionics.tech/board/pimoroni/pico-plus2"
 }

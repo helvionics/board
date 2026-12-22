@@ -1,5 +1,6 @@
 {
     "inherits": ["pkg:go.helvionics.tech/soc/target/microchip/atsamd51j19a"],
+    "ldflags": ["--defsym=_bootloader_size=0x4000"],
     "serial-port": ["239a:8022"],
     "flash-1200-bps-reset": "true",
     "flash-method": "msd",

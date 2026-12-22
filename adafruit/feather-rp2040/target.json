@@ -1,9 +1,20 @@
 {
-    "inherits": ["pkg:go.helvionics.tech/soc/target/raspberrypi/rp2040"],
-    "build-tags": ["soc.defaultplatform"],
+    "inherits": [
+        "pkg:go.helvionics.tech/soc/target/raspberrypi/rp2040",
+        "pkg:go.helvionics.tech/soc/target/raspberrypi/rp2040/boot2"
+    ],
     "serial-port": ["239a:80f1"],
     "default-stack-size": 8192,
     "ldflags": ["--defsym=__flash_size=8192K"],
-    "extra-files": ["feather-rp2040-boot-stage2.S"],
+    "cflags": [
+        "-DBOARD_PICO_FLASH_SPI_CLKDIV=4",
+        "-DBOARD_CMD_READ=0xe7",
+        "-DBOARD_QUAD_OK=1",
+        "-DBOARD_QUAD_ENABLE_STATUS_BYTE=2",
+        "-DBOARD_QUAD_ENABLE_BIT_MASK=2",
+        "-DBOARD_SPLIT_STATUS_WRITE=1",
+        "-DBOARD_WAIT_CYCLES=2"
+    ],
+    "openocd-interface": "picoprobe",
     "boardpackage": "go.helvionics.tech/board/adafruit/feather-rp2040"
 }

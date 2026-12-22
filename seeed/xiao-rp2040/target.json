@@ -1,9 +1,20 @@
 {
-    "inherits": ["pkg:go.helvionics.tech/soc/target/raspberrypi/rp2040"],
-    "build-tags": ["soc.defaultplatform"],
+    "inherits": [
+        "pkg:go.helvionics.tech/soc/target/raspberrypi/rp2040",
+        "pkg:go.helvionics.tech/soc/target/raspberrypi/rp2040/boot2"
+    ],
     "default-stack-size": 8192,
     "ldflags": ["--defsym=__flash_size=2048K"],
-    "extra-files": ["pico-boot-stage2.S"],
+    "cflags": [
+        "-DBOARD_PICO_FLASH_SPI_CLKDIV=2",
+        "-DBOARD_CMD_READ=0xeb",
+        "-DBOARD_QUAD_OK=1",
+        "-DBOARD_QUAD_ENABLE_STATUS_BYTE=2",
+        "-DBOARD_QUAD_ENABLE_BIT_MASK=2",
+        "-DBOARD_SPLIT_STATUS_WRITE=0",
+        "-DBOARD_WAIT_CYCLES=4"
+    ],
     "serial-port": ["2e8a:000A"],
+    "openocd-interface": "picoprobe",
     "boardpackage": "go.helvionics.tech/board/seeed/xiao-rp2040"
 }
