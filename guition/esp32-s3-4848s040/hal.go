@@ -1,0 +1,32 @@
+package board
+
+import (
+	"go.helvionics.tech/soc/hal"
+	"go.helvionics.tech/soc/mcu/espressif/esp32"
+	"go.helvionics.tech/soc/mcu/espressif/esp32/deepsleep"
+	"go.helvionics.tech/soc/mcu/espressif/esp32/watchdog"
+)
+
+func Flash() hal.BlockDevice      { return esp32.HALFlash() }
+func FlashDataStart() uintptr     { return esp32.FlashDataStart() }
+func FlashDataEnd() uintptr       { return esp32.FlashDataEnd() }
+func GetRNG() (uint32, error)     { return esp32.HALGetRNG() }
+func ResetReason() hal.ResetCause { return esp32.ResetReason() }
+func ResetReasonRaw() uint32      { return esp32.ResetReasonRaw() }
+func CPUReset()                   { esp32.CPUReset() }
+func Watchdog() hal.Watchdog      { return watchdog.HAL() }
+func DeepSleep() hal.DeepSleep    { return deepsleep.HAL(esp32.GPIO2) }
+func PSRAM() []byte               { return esp32.PSRAM() }
+func InitUSB()                    { esp32.InitUSB() }
+
+func DefaultI2C() (hal.I2C, error) {
+	if err := I2C0.Configure(esp32.I2CConfig{SDA: SDA_PIN, SCL: SCL_PIN}); err != nil {
+		return nil, err
+	}
+	return I2C0, nil
+}
+
+func Button() hal.InputPin {
+	BUTTON.Configure(esp32.PinConfig{Mode: esp32.PinInputPullup})
+	return BUTTON
+}

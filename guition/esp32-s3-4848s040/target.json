@@ -1,0 +1,9 @@
+{
+    "inherits": ["pkg:go.helvionics.tech/soc/target/espressif/esp32s3"],
+    "build-tags": ["soc.psram"],
+    "ldflags": ["--defsym=__psram_size=8M"],
+    "serial": "uart",
+    "flash-method": "esp32flash",
+    "serial-port": ["1a86:7523"],
+    "boardpackage": "go.helvionics.tech/board/guition/esp32-s3-4848s040"
+}
