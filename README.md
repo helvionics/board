@@ -26,6 +26,7 @@ Out-of-tree TinyGo board definitions built on [go.helvionics.tech/soc](https://g
 - `seeed/xiao-esp32c3`
 - `seeed/xiao-esp32c6`
 - `seeed/xiao-esp32s3`
+- `waveshare/esp32p4-module-devkit` (ESP32-P4 + 32 MB in-package PSRAM)
 
 ### nRF52
 - `adafruit/feather-nrf52840` (nRF52840)

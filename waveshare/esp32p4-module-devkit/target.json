@@ -1,0 +1,7 @@
+{
+    "inherits": ["pkg:go.helvionics.tech/soc/target/espressif/esp32p4"],
+    "build-tags": ["soc.psram"],
+    "ldflags": ["--defsym=__psram_size=32M"],
+    "serial-port": ["1a86:55d3"],
+    "boardpackage": "go.helvionics.tech/board/waveshare/esp32p4-module-devkit"
+}
