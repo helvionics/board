@@ -1,6 +1,7 @@
 package board
 
 import (
+	"runtime/interrupt"
 	_ "unsafe"
 
 	"go.helvionics.tech/soc/hal"
@@ -129,4 +130,8 @@ func platformInit1() {
 	usb.DefaultManufacturer = "Adafruit Industries LLC"
 	usb.DefaultProduct = "Feather nRF52840 Express"
 	initConsole()
+}
+
+func init() {
+	UART0.Interrupt = interrupt.New(reg.IRQ_UART0, _UART0.HandleInterrupt)
 }

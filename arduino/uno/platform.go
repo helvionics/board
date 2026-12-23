@@ -1,11 +1,13 @@
 package board
 
 import (
+	"runtime/interrupt"
 	_ "unsafe"
 
 	"go.helvionics.tech/soc/hal"
 	"go.helvionics.tech/soc/hal/console"
 	"go.helvionics.tech/soc/mcu/microchip/avr"
+	"go.helvionics.tech/soc/mcu/microchip/avr/reg"
 )
 
 // Name is the canonical board identifier.
@@ -81,4 +83,8 @@ func platformInit0() {
 //go:linkname platformInit1 runtime.platformInit1
 func platformInit1() {
 	initConsole()
+}
+
+func init() {
+	UART0.Interrupt = interrupt.New(reg.IRQ_USART_RX, _UART0.HandleInterrupt)
 }

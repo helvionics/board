@@ -1,6 +1,7 @@
 package board
 
 import (
+	"runtime/interrupt"
 	_ "unsafe"
 
 	"go.helvionics.tech/soc/hal"
@@ -14,6 +15,7 @@ const Name = "bbc/microbit-v2"
 
 const (
 	LED         = nrf52.P0_21
+	LED_COL_1   = nrf52.P0_28
 	BUTTON      = nrf52.P0_14
 	UART_TX_PIN = nrf52.P0_06
 	UART_RX_PIN = nrf52.P1_08
@@ -26,6 +28,8 @@ const (
 )
 
 func InitLED() {
+	LED_COL_1.Configure(nrf52.PinConfig{Mode: nrf52.PinOutput})
+	LED_COL_1.Low()
 	LED.Configure(nrf52.PinConfig{Mode: nrf52.PinOutput})
 	LED.Low()
 }
@@ -66,4 +70,8 @@ func platformInit0() {
 //go:linkname platformInit1 runtime.platformInit1
 func platformInit1() {
 	initConsole()
+}
+
+func init() {
+	UART0.Interrupt = interrupt.New(reg.IRQ_UART0, _UART0.HandleInterrupt)
 }

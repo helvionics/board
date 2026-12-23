@@ -27,6 +27,6 @@ func DefaultI2C() (hal.I2C, error) {
 }
 
 func Button() hal.InputPin {
-	BUTTON.Configure(stm32.PinConfig{Mode: stm32.PinInputPullup})
+	BUTTON.Configure(stm32.PinConfig{Mode: stm32.PinInput})
 	return BUTTON
 }

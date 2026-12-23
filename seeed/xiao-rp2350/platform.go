@@ -1,6 +1,7 @@
 package board
 
 import (
+	"runtime/interrupt"
 	_ "unsafe"
 
 	"go.helvionics.tech/soc/hal"
@@ -123,4 +124,8 @@ func platformInit1() {
 	usb.DefaultProduct = "XIAO RP2350"
 	initConsole()
 	rp2.InitPlatform1()
+}
+
+func init() {
+	UART0.Interrupt = interrupt.New(reg.IRQ_UART0_IRQ, _UART0.HandleInterrupt)
 }

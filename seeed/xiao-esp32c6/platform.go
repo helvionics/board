@@ -1,6 +1,7 @@
 package board
 
 import (
+	"runtime/interrupt"
 	_ "unsafe"
 
 	"go.helvionics.tech/soc/hal"
@@ -89,4 +90,8 @@ func platformInit0() {
 func platformInit1() {
 	esp32.InitPlatform1()
 	initConsole()
+}
+
+func init() {
+	UART0.Interrupt = interrupt.New(esp32.CPUInterruptFromUART0, _UART0.HandleInterrupt)
 }

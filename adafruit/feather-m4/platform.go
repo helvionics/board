@@ -111,5 +111,6 @@ func platformInit1() {
 }
 
 func init() {
+	UART1.Interrupt = interrupt.New(reg.IRQ_SERCOM5_2, _UART1.HandleInterrupt)
 	UART2.Interrupt = interrupt.New(reg.IRQ_SERCOM0_2, _UART2.HandleInterrupt)
 }
