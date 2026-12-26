@@ -1,0 +1,5 @@
+{
+	"inherits": ["pkg:go.helvionics.tech/soc/target/broadcom/bcm2711"],
+	"build-tags": ["bcm283x_miniuart"],
+	"boardpackage": "go.helvionics.tech/board/raspberrypi/pi-4b"
+}
