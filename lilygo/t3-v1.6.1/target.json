@@ -1,0 +1,5 @@
+{
+    "inherits": ["pkg:go.helvionics.tech/soc/target/espressif/esp32"],
+    "boardpackage": "go.helvionics.tech/board/lilygo/t3-v1.6.1",
+    "serial-port": ["1a86:55d4", "10c4:ea60"]
+}

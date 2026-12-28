@@ -24,6 +24,7 @@ Out-of-tree TinyGo board definitions built on [go.helvionics.tech/soc](https://g
 - `espressif/esp32s3-generic`
 - `espressif/esp32s3-n16r8-devkit` (ESP32-S3 + 8 MB Octal PSRAM)
 - `guition/esp32-s3-4848s040` (ESP32-S3 + 8 MB Octal PSRAM + 480x480 ST7701S RGB LCD)
+- `lilygo/t3-v1.6.1` (ESP32-PICO-D4 + SX1276/SX1278 LoRa + SSD1306 OLED)
 - `seeed/xiao-esp32c3`
 - `seeed/xiao-esp32c6`
 - `seeed/xiao-esp32s3`
